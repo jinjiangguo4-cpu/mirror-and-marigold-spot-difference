@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror &amp; Marigold — Spot the Difference</title>
+<meta name="description" content="A four-scene spot-the-difference hunt: compare twin hand-drawn panels, beat the clock, keep your streak.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky-glow" aria-hidden="true"></div>
+<main class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="ring ring-a"></span><span class="ring ring-b"></span></div>
+      <div>
+        <h1>Mirror <span class="amp">&amp;</span> Marigold</h1>
+        <p class="tagline">Twin pictures, tiny betrayals. Find every difference before the light runs out.</p>
+      </div>
+    </div>
+    <div class="masthead-actions">
+      <button id="soundBtn" class="ghost-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="pauseBtn" class="ghost-btn" type="button">Pause</button>
+      <button id="restartBtn" class="ghost-btn" type="button">Restart scene</button>
+    </div>
+  </header>
+
+  <nav id="sceneTabs" class="scene-tabs" aria-label="Scenes"></nav>
+
+  <section class="hud" aria-label="Game status">
+    <div class="hud-card remain-card">
+      <span class="hud-label">Differences left</span>
+      <strong id="remainCount" class="remain-count">7</strong>
+      <span id="foundCount" class="hud-sub">0 of 7 found</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="timeCount">2:30</strong>
+      <div class="time-bar"><div id="timeFill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="scoreCount">0</strong>
+      <span id="streakCount" class="hud-sub">streak ×1</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <strong id="mistakeCount">0</strong>
+      <span class="hud-sub">each costs 5 seconds</span>
+    </div>
+    <button id="hintBtn" class="hint-btn" type="button">
+      <span class="hint-title">Hint</span>
+      <span id="hintCount" class="hint-sub">3 left · −150 pts</span>
+    </button>
+  </section>
+
+  <div id="pips" class="pips" aria-label="Found progress"></div>
+  <p id="message" class="message" role="status" aria-live="polite">Click a spot on either picture where the twins disagree.</p>
+
+  <section class="panels" aria-label="Twin pictures">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-name">Original</span><span id="sceneNameA" class="panel-scene"></span></figcaption>
+      <div id="panelA" class="panel" tabindex="0" role="application" aria-label="Original picture. Use arrow keys to move the lens, Enter to mark a difference."></div>
+    </figure>
+    <div class="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-name altered">Altered twin</span><span id="sceneNameB" class="panel-scene"></span></figcaption>
+      <div id="panelB" class="panel" tabindex="0" role="application" aria-label="Altered picture. Use arrow keys to move the lens, Enter to mark a difference."></div>
+    </figure>
+  </section>
+
+  <footer class="howto">
+    <span><kbd>Click</kbd> either panel to mark a difference</span>
+    <span><kbd>←↑↓→</kbd> move lens · <kbd>Enter</kbd> mark</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>P</kbd> pause</span>
+    <span>Fast finds build a streak multiplier</span>
+  </footer>
+</main>
+
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="overlay-card">
+    <p id="overlayKicker" class="overlay-kicker">Scene complete</p>
+    <h2 id="overlayTitle">Every betrayal found</h2>
+    <div id="overlayStars" class="stars" aria-hidden="true"></div>
+    <p id="overlayBody" class="overlay-body"></p>
+    <div id="overlayStats" class="overlay-stats"></div>
+    <div class="overlay-actions">
+      <button id="overlayPrimary" class="primary-btn" type="button">Next scene</button>
+      <button id="overlaySecondary" class="ghost-btn dark" type="button">Replay scene</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/svg-helpers.js"></script>
+<script src="src/scene-data.js"></script>
+<script src="src/art-harbor.js"></script>
+<script src="src/art-market.js"></script>
+<script src="src/art-observatory.js"></script>
+<script src="src/art-glasshouse.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
